@@ -1,0 +1,31 @@
+.fl {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: radial-gradient(80% 50% at 50% 40%, rgba(130, 200, 230, 0.18), transparent 70%);
+}
+.fl-hud {
+  display: flex;
+  justify-content: space-between;
+  padding: 16px 20px 0;
+}
+.fl-hud .pill {
+  font-size: 15px;
+  padding: 8px 16px;
+}
+.fl-stage {
+  flex: 1;
+  position: relative;
+  min-height: 0;
+  touch-action: none;
+}
+.fl-stage canvas {
+  position: absolute;
+  inset: 0;
+}
+.fl-controls {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 24px calc(24px + var(--safe-bottom));
+}

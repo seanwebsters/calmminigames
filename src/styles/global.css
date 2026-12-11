@@ -42,6 +42,7 @@ body {
   font-family: var(--sans);
   color: var(--ink);
   -webkit-font-smoothing: antialiased;
+  font-variant-numeric: lining-nums;
   -moz-osx-font-smoothing: grayscale;
   overscroll-behavior: none;
   user-select: none;

@@ -1,0 +1,196 @@
+.mt {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 0;
+  position: relative;
+}
+.play-screen:has(.mt) .game-top {
+  position: relative;
+}
+.mt-bg {
+  position: absolute;
+  inset: calc(-64px - var(--safe-top)) 0 0;
+  z-index: 0;
+  transition: filter 1.6s ease;
+}
+.mt-bg > svg {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+}
+.mt-bg .mt-bloom {
+  top: auto;
+  height: 40%;
+  bottom: 0;
+}
+.mt-mist {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(230, 230, 235, 0.6), rgba(200, 210, 225, 0.3));
+  transition: opacity 1.6s ease;
+}
+.mt > *:not(.mt-bg) {
+  position: relative;
+  z-index: 1;
+}
+.mt-goals {
+  margin: 6px 16px 0;
+  border-radius: 22px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 16px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.78), rgba(240, 244, 250, 0.62));
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  color: #3b4a62;
+  box-shadow: 0 10px 30px rgba(30, 50, 80, 0.2);
+}
+.mt-goal {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 17px;
+  font-weight: 600;
+  transition: all 0.4s;
+}
+.mt-goal.done {
+  color: #4f8a62;
+}
+.mt-goal.done span::after {
+  content: ' ✓';
+  font-family: var(--sans);
+  font-size: 14px;
+}
+.mt-sep {
+  width: 1px;
+  align-self: stretch;
+  background: rgba(60, 80, 110, 0.2);
+}
+.mt-moves {
+  font-family: var(--sans) !important;
+  font-size: 16px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.mt-stage {
+  flex: 1;
+  width: 100%;
+  display: grid;
+  place-items: center;
+  min-height: 0;
+}
+.mt-board {
+  position: relative;
+  border-radius: 22px;
+  background: linear-gradient(180deg, rgba(225, 236, 246, 0.66), rgba(200, 216, 232, 0.55));
+  border: 1.5px solid rgba(220, 200, 160, 0.75);
+  box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.22), 0 24px 50px rgba(20, 40, 70, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  touch-action: none;
+}
+.mt-cell {
+  position: absolute;
+  border-right: 1px solid rgba(255, 255, 255, 0.35);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+}
+.mt-piece {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: grid;
+  place-items: center;
+  transition: transform 0.32s cubic-bezier(0.45, 0.05, 0.4, 1.15);
+  cursor: pointer;
+  will-change: transform;
+}
+.mt-piece.nojump {
+  transition: none;
+}
+.mt-inner {
+  transition: transform 0.25s var(--spring), filter 0.3s;
+}
+.mt-piece.sel .mt-inner {
+  transform: scale(1.14);
+  filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.95));
+}
+.mt-piece.hint .mt-inner {
+  animation: mtHint 1.4s ease-in-out infinite;
+}
+@keyframes mtHint {
+  50% {
+    transform: scale(1.12);
+    filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.9));
+  }
+}
+.mt-piece.clearing .mt-inner {
+  animation: mtClear 0.28s ease-in forwards;
+}
+@keyframes mtClear {
+  40% {
+    transform: scale(1.25);
+    filter: brightness(1.5) drop-shadow(0 0 14px #fff);
+  }
+  100% {
+    transform: scale(0.1);
+    opacity: 0;
+  }
+}
+.mt-burst {
+  position: absolute;
+  pointer-events: none;
+}
+.mt-burst i {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  margin: -3.5px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff, rgba(220, 240, 255, 0));
+  animation: mtSpark 0.8s ease-out forwards;
+  transform: rotate(var(--a)) translateX(0);
+}
+@keyframes mtSpark {
+  to {
+    transform: rotate(var(--a)) translateX(34px);
+    opacity: 0;
+  }
+}
+.mt-banner {
+  position: absolute;
+  left: 50%;
+  top: 45%;
+  transform: translate(-50%, -50%);
+  font-size: 44px;
+  font-weight: 600;
+  font-style: italic;
+  color: #fff;
+  text-shadow: 0 2px 20px rgba(40, 80, 140, 0.8);
+  pointer-events: none;
+  animation: mtBanner 1.4s var(--ease) both;
+  white-space: nowrap;
+}
+@keyframes mtBanner {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -30%) scale(0.9);
+  }
+  25%,
+  70% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -70%);
+  }
+}
+.mt-foot {
+  padding: 4px 0 calc(16px + var(--safe-bottom));
+  font-size: 20px;
+  color: rgba(255, 255, 255, 0.9);
+  text-shadow: 0 1px 8px rgba(20, 40, 70, 0.4);
+}
