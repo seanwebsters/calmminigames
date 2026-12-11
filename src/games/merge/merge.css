@@ -1,0 +1,99 @@
+.mg {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  position: relative;
+  background: radial-gradient(70% 40% at 80% 20%, rgba(120, 90, 200, 0.25), transparent 70%), radial-gradient(60% 40% at 10% 70%, rgba(60, 90, 180, 0.2), transparent 70%);
+}
+.mg-hud {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 14px 28px 0;
+  pointer-events: none;
+}
+.mg-score {
+  font-size: 46px;
+  font-weight: 500;
+  color: #fff3dd;
+  text-shadow: 0 0 22px rgba(255, 220, 160, 0.45);
+  line-height: 1.05;
+}
+.mg-best {
+  font-size: 15px;
+  color: var(--ink-3);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+.mg-best span {
+  color: #f3dfb0;
+}
+.mg-next {
+  width: 82px;
+  height: 82px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 35% 25%, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.05) 70%);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: inset 0 0 20px rgba(255, 255, 255, 0.08), 0 10px 30px rgba(0, 0, 0, 0.3);
+  position: relative;
+}
+.mg-next img {
+  width: 48px;
+  height: 48px;
+  margin-top: -10px;
+}
+.mg-next span {
+  position: absolute;
+  bottom: 10px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--ink-2);
+}
+.mg-stage {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  touch-action: none;
+  cursor: crosshair;
+}
+.mg-stage canvas {
+  position: absolute;
+  inset: 0;
+}
+.mg-stage.danger::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(80% 30% at 50% 20%, rgba(255, 170, 150, 0.15), transparent);
+  animation: breathe 1.6s ease-in-out infinite;
+}
+.mg-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 28px calc(16px + var(--safe-bottom));
+}
+.mg-btn {
+  width: 50px;
+  height: 50px;
+}
+.mg-ladder {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.mg-ladder span {
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff, #b9a8ef 60%, #6f5fb7);
+  opacity: 0.75;
+}

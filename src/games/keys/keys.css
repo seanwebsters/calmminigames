@@ -1,0 +1,117 @@
+.ky {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: radial-gradient(70% 50% at 50% 100%, rgba(70, 80, 160, 0.35), transparent 70%);
+}
+.ky-hud {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px 8px;
+  padding: 16px 28px 6px;
+  font-size: 15px;
+}
+.ky-title {
+  color: var(--ink-2);
+}
+.ky-score {
+  color: var(--ink-2);
+}
+.ky-score b {
+  color: #bdeee8;
+  font-size: 17px;
+}
+.ky-bar {
+  grid-column: 1 / -1;
+  height: 3px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.15);
+  position: relative;
+}
+.ky-bar div {
+  height: 100%;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #a6a8f0, #9ff0ea);
+  position: relative;
+  transition: width 0.25s linear;
+}
+.ky-bar div::after {
+  content: '';
+  position: absolute;
+  right: -6px;
+  top: -5px;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: #bff3ee;
+  box-shadow: 0 0 10px #9ff0ea;
+}
+.ky-stage {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  touch-action: none;
+}
+.ky-stage canvas {
+  position: absolute;
+  inset: 0;
+}
+.ky-start {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(10, 20, 40, 0.3);
+  animation: fadeIn 0.4s both;
+}
+.ky-card {
+  width: 100%;
+  max-width: 360px;
+  border-radius: 26px;
+  padding: 20px;
+}
+.ky-songs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 12px 0 16px;
+}
+.ky-song {
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  transition: all 0.25s;
+}
+.ky-song span {
+  display: block;
+  font-size: 18px;
+  font-weight: 600;
+}
+.ky-song small {
+  color: var(--ink-3);
+  font-size: 11.5px;
+}
+.ky-song.on {
+  background: rgba(160, 240, 235, 0.16);
+  border-color: rgba(170, 240, 235, 0.6);
+  box-shadow: 0 0 20px rgba(150, 230, 225, 0.2);
+}
+.ky-daily {
+  font-size: 30px;
+  margin: 8px 0 14px;
+}
+.ky-speed {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+.ky-note {
+  font-size: 12.5px;
+  margin: 6px 0 14px;
+}
